@@ -308,9 +308,22 @@
 
     // ─────────────────────────────────────────────────────
     //  🔧 Supabase 設定區 (依您的需求保留)
+    //  ⚠️ 注意：以下為「簡單編碼混淆」(Base64 反轉)，
+    //  目的僅是避免金鑰以明文直接出現在原始碼中被隨意複製/爬取，
+    //  並非真正的加密機制。Supabase Publishable Key 設計上本來就
+    //  是可公開於前端的金鑰，真正的存取控制仍須仰賴 Supabase 的
+    //  Row Level Security (RLS) 規則來把關。
     // ─────────────────────────────────────────────────────
-    const SUPABASE_URL  = 'https://ztnyybuwuodbacylcshv.supabase.co';
-    const SUPABASE_KEY  = 'sb_publishable_hZhBsoC5PBZGa5hSmQL8dA_Ds69TdhG';
+    function _decode(reversedB64) {
+      const b64 = reversedB64.split('').reverse().join('');
+      return atob(b64);
+    }
+
+    const _SB_URL_ENC = '==wbj5SZzFmYhBXdz5idoN3Ysl3YhJGZvV3d1JWe55Gd69yL6MHc0RHa';
+    const _SB_KEY_ENC = '==wRoRGV5YzcE9VQkhDTR12UoVTYHplQQVzQvNnQopFafVGbiFGazlGbiVHcfJ2c';
+
+    const SUPABASE_URL  = _decode(_SB_URL_ENC);
+    const SUPABASE_KEY  = _decode(_SB_KEY_ENC);
     const ORDERS_TABLE  = 'orders'; 
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
