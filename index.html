@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>嶼鳥日誌 | 台灣原生鳥類文青選物</title>
+  <meta name="description" content="透過極簡的設計與溫潤的材質，我們將台灣原生鳥類的身影化作生活小物。每一次使用，都是一次與這片土地的溫柔對話。">
+
+  <!-- PWA: Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#627254">
+
+  <!-- PWA: Icons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+
+  <!-- PWA: iOS support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="嶼鳥日誌">
+
+  <!-- PWA: Windows tile -->
+  <meta name="msapplication-TileColor" content="#627254">
+  <meta name="msapplication-TileImage" content="icons/icon-144.png">
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQEE2PLNR8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JQEE2PLNR8');
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;700&display=swap');
+    
+    body { 
+      font-family: 'Noto Sans TC', sans-serif; 
+      background-color: #F7F6F2; /* 溫潤米白 */
+      color: #3C403D; /* 深灰綠 */
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    footer { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+    
+    h1, h2, h3, .serif-font {
+      font-family: 'Shippori Mincho', serif;
+    }
+
+    /* 文青色系定義 */
+    .text-brand { color: #627254; } /* 鼠尾草綠 */
+    .bg-brand { background-color: #627254; }
+    .hover-bg-brand:hover { background-color: #4B593F; }
+    .border-brand { border-color: #627254; }
+    .bg-accent { background-color: #DDDFD4; }
+
+    /* 翻轉卡片動畫 */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      background-color: #F0F2EB;
+      border: 1px dashed #627254;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to   { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .animate-fade-in-up { animation: fadeInUp 0.4s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+
+  <!-- 導覽列 -->
+  <nav class="fixed top-0 w-full bg-[#F7F6F2]/90 backdrop-blur-md z-40 border-b border-[#E5E4DE]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="feather" class="w-6 h-6 text-brand"></i>
+        <h1 class="text-2xl font-bold text-brand tracking-widest cursor-pointer">嶼鳥日誌</h1>
+      </div>
+      <div class="hidden sm:flex items-center space-x-8 text-sm font-medium tracking-widest text-[#5A5A5A]">
+        <a href="#" class="hover:text-brand transition-colors">品牌故事</a>
+        <a href="#" class="hover:text-brand transition-colors">原創選物</a>
+        <a href="#" class="hover:text-brand transition-colors">鳥類圖鑑</a>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button id="installBtn" class="hidden text-[#5A5A5A] hover:text-brand transition-colors items-center gap-2 focus:outline-none bg-white py-2 px-4 rounded-full shadow-sm border border-[#E5E4DE]" aria-label="安裝App" title="安裝App">
+          <i data-lucide="download" class="w-5 h-5"></i>
+          <span class="hidden sm:inline font-medium text-sm tracking-widest">安裝App</span>
+        </button>
+        <button id="cartBtn" class="relative text-[#5A5A5A] hover:text-brand transition-colors flex items-center gap-2 focus:outline-none bg-white py-2 px-4 rounded-full shadow-sm border border-[#E5E4DE]">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span class="hidden sm:inline font-medium text-sm tracking-widest">紙袋</span>
+          <span id="cartBadge" class="hidden absolute -top-1 -right-1 bg-brand text-white text-xs font-bold h-5 w-5 rounded-full flex items-center justify-center border-2 border-white shadow-sm">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主視覺 -->
+  <section class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+    <div class="md:w-1/2 space-y-6">
+      <div class="inline-block px-3 py-1 bg-accent text-brand rounded-full text-xs font-bold tracking-widest mb-2">台灣特有種系列</div>
+      <h2 class="text-4xl md:text-5xl font-bold text-[#3C403D] leading-tight tracking-wider serif-font">
+        將島嶼的飛羽，<br>輕輕收藏於日常。
+      </h2>
+      <p class="text-[#7A7A7A] leading-relaxed tracking-wide text-sm md:text-base">
+        透過極簡的設計與溫潤的材質，我們將台灣原生鳥類的身影化作生活小物。每一次使用，都是一次與這片土地的溫柔對話。
+      </p>
+      <button class="bg-brand hover-bg-brand text-white px-8 py-3 rounded-full text-sm font-medium transition-all shadow-md flex items-center gap-2 tracking-widest mt-4" onclick="document.getElementById('productSection').scrollIntoView({behavior: 'smooth'})">
+        <span>探索選物</span>
+        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="md:w-1/2 relative flex justify-center">
+      <!-- 裝飾用背景圈 -->
+      <div class="absolute w-64 h-64 bg-[#E8E9E1] rounded-full -z-10 blur-2xl"></div>
+      <!-- 離線可視的純 CSS/SVG 主圖 -->
+      <div class="w-80 h-80 bg-white rounded-t-full rounded-b-3xl shadow-xl border border-[#E5E4DE] flex items-center justify-center p-8 animate-float">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full opacity-80">
+          <path fill="#627254" d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.1,-46.2C90.4,-33.3,96.1,-16.6,94.9,-0.7C93.7,15.3,85.6,30.5,75.2,43.2C64.8,55.9,52.2,66.1,38,72.4C23.8,78.7,8.1,81.1,-6.6,79.5C-21.3,77.9,-35,72.3,-47.5,63.9C-60,55.5,-71.4,44.2,-78.9,30.4C-86.4,16.6,-90,0.3,-86.6,-14.8C-83.2,-29.9,-72.7,-43.8,-60.1,-52.7C-47.5,-61.6,-32.8,-65.5,-19.1,-69.8C-5.4,-74.1,7.2,-78.9,20.6,-79.8C34,-80.7,47.5,-77.8,44.7,-76.4Z" transform="translate(100 100) scale(0.9)" />
+          <circle cx="120" cy="70" r="8" fill="#F7F6F2" />
+          <path d="M125 70 Q 140 60 160 80" stroke="#F7F6F2" stroke-width="3" fill="none" />
+          <path d="M70 120 Q 90 150 140 140" stroke="#F7F6F2" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商品列表區塊 -->
+  <section id="productSection" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <h3 class="text-2xl font-bold text-[#3C403D] serif-font tracking-widest mb-3">系列選物</h3>
+      <p class="text-[#7A7A7A] text-sm tracking-wider">滑動游標，發掘鳥兒的小秘密</p>
+    </div>
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+      <!-- 產品由 JS 動態生成 -->
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="bg-white border-t border-[#E5E4DE] py-12 text-center text-[#9A9A9A] text-xs tracking-widest mt-10">
+    <p>© 2026 嶼鳥日誌 Taiwan Birds Shop. All rights reserved.</p>
+  </footer>
+
+  <!-- 購物車側邊欄 -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div id="cartOverlay" class="absolute inset-0 bg-[#3C403D]/30 backdrop-blur-sm transition-opacity duration-300"></div>
+    <div class="absolute inset-y-0 right-0 max-w-md w-full bg-[#F7F6F2] shadow-2xl flex flex-col transform transition-transform duration-300 translate-x-full" id="drawerBody">
+      <div class="px-6 py-5 border-b border-[#E5E4DE] flex items-center justify-between bg-white">
+        <h2 class="text-lg font-bold text-[#3C403D] flex items-center gap-2 tracking-widest serif-font">
+          <i data-lucide="shopping-bag" class="text-brand w-5 h-5"></i>
+          <span>你的紙袋</span>
+          <span id="drawerCount" class="text-xs bg-accent text-brand px-2 py-0.5 rounded-full font-bold">0</span>
+        </h2>
+        <button id="closeCartBtn" class="p-2 text-[#9A9A9A] hover:text-[#3C403D] hover:bg-[#F0F2EB] rounded-full transition-colors focus:outline-none">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4"></div>
+      <div id="cartFooter" class="border-t border-[#E5E4DE] p-6 bg-white hidden">
+        <div class="flex justify-between items-center mb-6">
+          <span class="text-[#7A7A7A] text-sm tracking-widest">總計</span>
+          <span id="cartTotalAmount" class="text-xl font-bold text-[#3C403D] serif-font">NT$ 0</span>
+        </div>
+        <button id="checkoutBtn" class="w-full bg-brand hover-bg-brand text-white py-3.5 rounded-full font-bold text-sm tracking-widest transition-colors flex justify-center items-center gap-2 shadow-sm">
+          <span>前往結帳</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 結帳表單 Modal -->
+  <div id="customerModal" class="fixed inset-0 z-[60] bg-[#3C403D]/40 backdrop-blur-sm flex items-center justify-center px-4 hidden">
+    <div class="bg-white p-6 sm:p-8 rounded-2xl max-w-lg w-full shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="customerModalBody">
+      <div class="flex justify-between items-center border-b border-[#E5E4DE] pb-4 mb-6">
+        <h3 class="text-lg font-bold text-[#3C403D] flex items-center gap-2 serif-font tracking-widest">
+          <i data-lucide="send" class="text-brand w-5 h-5"></i>
+          <span>寄送資訊</span>
+        </h3>
+        <button id="closeCustomerBtn" class="text-[#9A9A9A] hover:text-[#3C403D] p-1 rounded-full hover:bg-[#F7F6F2] transition-colors focus:outline-none">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="orderForm" class="space-y-5">
+        <div>
+          <label class="block text-xs font-bold tracking-widest text-[#5A5A5A] mb-1.5 flex items-center gap-1">
+            收件人 <span class="text-red-400">*</span>
+          </label>
+          <input type="text" id="custName" required placeholder="請輸入姓名"
+            class="w-full px-4 py-2.5 border border-[#E5E4DE] rounded-lg focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand transition-all text-sm bg-[#F7F6F2]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold tracking-widest text-[#5A5A5A] mb-1.5 flex items-center gap-1">
+            聯絡電話 <span class="text-red-400">*</span>
+          </label>
+          <input type="tel" id="custPhone" required placeholder="09XXXXXXXX" pattern="^09[0-9]{8}$"
+            class="w-full px-4 py-2.5 border border-[#E5E4DE] rounded-lg focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand transition-all text-sm bg-[#F7F6F2]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold tracking-widest text-[#5A5A5A] mb-1.5 flex items-center gap-1">
+            收件地址 <span class="text-red-400">*</span>
+          </label>
+          <input type="text" id="custAddress" required placeholder="請輸入完整地址"
+            class="w-full px-4 py-2.5 border border-[#E5E4DE] rounded-lg focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand transition-all text-sm bg-[#F7F6F2]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold tracking-widest text-[#5A5A5A] mb-1.5 flex items-center gap-1">
+            匯款帳號末五碼 <span class="text-red-400">*</span>
+          </label>
+          <input type="text" id="custAccount" required placeholder="12345" maxlength="5" pattern="[0-9]{5}"
+            class="w-full px-4 py-2.5 border border-[#E5E4DE] rounded-lg focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand transition-all text-sm bg-[#F7F6F2]" />
+          <p class="text-[#9A9A9A] text-[10px] mt-1.5 tracking-wider">為響應環保，我們目前僅提供 ATM 轉帳服務。</p>
+        </div>
+        <div class="pt-2 flex gap-3">
+          <button type="button" id="backToCartBtn"
+            class="w-1/3 border border-[#E5E4DE] text-[#5A5A5A] py-3 rounded-full font-medium text-sm tracking-widest transition-colors hover:bg-[#F7F6F2] focus:outline-none">
+            返回
+          </button>
+          <button type="submit" id="submitOrderBtn"
+            class="w-2/3 bg-brand hover-bg-brand text-white py-3 rounded-full font-bold text-sm tracking-widest transition-colors flex justify-center items-center gap-2 shadow-sm focus:outline-none">
+            <span id="submitBtnText">確認送出</span>
+            <div id="submitSpinner" class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin hidden"></div>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 bg-[#3C403D] text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-3 hidden">
+    <i data-lucide="check" class="text-brand w-4 h-4"></i>
+    <span id="toastText" class="text-sm tracking-widest font-medium">已加入紙袋</span>
+  </div>
+
+  <!-- 結帳成功彈窗 -->
+  <div id="successModal" class="fixed inset-0 z-[60] bg-[#3C403D]/40 backdrop-blur-sm flex items-center justify-center px-4 hidden">
+    <div class="bg-white p-8 rounded-2xl max-w-sm w-full text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="modalBody">
+      <div class="w-16 h-16 bg-[#F0F2EB] rounded-full flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="mail-check" class="text-brand w-8 h-8"></i>
+      </div>
+      <h3 class="text-xl font-bold text-[#3C403D] mb-2 serif-font tracking-widest">訂單已成立</h3>
+      <p class="text-[#7A7A7A] mb-8 leading-relaxed text-sm tracking-wider">
+        謝謝您的喜愛。<br>我們將在確認款項後盡快為您寄出鳥兒。
+      </p>
+      <button id="modalCloseBtn" class="w-full bg-brand hover-bg-brand text-white py-3 rounded-full text-sm font-bold tracking-widest transition-colors shadow-sm focus:outline-none">
+        繼續逛逛
+      </button>
+    </div>
+  </div>
+
+  <!-- 錯誤提示 Modal -->
+  <div id="errorModal" class="fixed inset-0 z-[60] bg-[#3C403D]/40 backdrop-blur-sm flex items-center justify-center px-4 hidden">
+    <div class="bg-white p-8 rounded-2xl max-w-sm w-full text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="errorModalBody">
+      <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="alert-circle" class="text-red-400 w-8 h-8"></i>
+      </div>
+      <h3 class="text-xl font-bold text-[#3C403D] mb-2 serif-font tracking-widest">發生了一些問題</h3>
+      <p id="errorMessage" class="text-[#7A7A7A] mb-8 leading-relaxed text-sm tracking-wider">發生未知錯誤，請稍後再試。</p>
+      <button id="errorCloseBtn" class="w-full border border-[#E5E4DE] text-[#5A5A5A] py-3 rounded-full text-sm font-bold tracking-widest transition-colors hover:bg-[#F7F6F2] focus:outline-none">
+        關閉
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       Supabase 整合與主要邏輯 (完全保留您的設定)
+       ===================================================== -->
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    // ─────────────────────────────────────────────────────
+    //  🔧 Supabase 設定區 (依您的需求保留)
+    // ─────────────────────────────────────────────────────
+    const SUPABASE_URL  = 'https://fywjqwvxbuobkmwrofvu.supabase.co';
+    const SUPABASE_KEY  = 'sb_publishable_OobRxK7fL8QkGfry08MwEQ_ZxzNekVu';
+    const ORDERS_TABLE  = 'orders'; 
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // ─────────────────────────────────────────────────────
+    //  商品資料 (使用 SVG Data URI 確保離線 100% 可視)
+    // ─────────────────────────────────────────────────────
+    const svg1 = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23F0F2EB'/><path d='M120 150 L280 150 L280 320 Q280 350 250 350 L150 350 Q120 350 120 320 Z' fill='%23fff' stroke='%23627254' stroke-width='4'/><path d='M160 150 L160 80 Q200 40 240 80 L240 150' fill='none' stroke='%23627254' stroke-width='8' stroke-linecap='round'/><circle cx='200' cy='230' r='30' fill='%234C6885'/><path d='M210 220 L240 200' stroke='%234C6885' stroke-width='10' stroke-linecap='round'/></svg>`;
+    const svg2 = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23E9E2D8'/><path d='M140 120 L260 120 L240 320 L160 320 Z' fill='%23fff' stroke='%233C403D' stroke-width='4'/><path d='M260 160 Q320 160 300 220 Q280 260 250 250' fill='none' stroke='%233C403D' stroke-width='12' stroke-linecap='round'/><path d='M170 200 Q200 170 230 200' stroke='%239E2A2B' stroke-width='6' fill='none' stroke-linecap='round'/><circle cx='180' cy='220' r='5' fill='%233C403D'/></svg>`;
+    const svg3 = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23E1E5E0'/><rect x='160' y='60' width='80' height='260' rx='10' fill='%23D4B895' stroke='%233C403D' stroke-width='3'/><circle cx='200' cy='120' r='20' fill='%238FB339'/><circle cx='200' cy='115' r='5' fill='%23fff' stroke='%233C403D' stroke-width='2'/></svg>`;
+    const svg4 = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23F4EBD9'/><circle cx='200' cy='200' r='100' fill='%23fff' stroke='%233C403D' stroke-width='4'/><path d='M180 150 L220 150 L200 110 Z' fill='%23F4A261'/><circle cx='200' cy='210' r='40' fill='%23F4A261'/><path d='M170 210 Q200 240 230 210' stroke='%233C403D' stroke-width='4' fill='none'/></svg>`;
+
+    const PRODUCTS = [
+      { id: 1, name: "台灣藍鵲 | 帆布提袋", description: "厚磅原色帆布，裝載日常", price: 680, image: svg1, fact: "【小知識】\n台灣藍鵲具有強烈的家族性，哥哥姊姊會留下來幫忙父母照顧剛出生的鳥寶喔！" },
+      { id: 2, name: "帝雉 | 陶瓷馬克杯",   description: "霧面窯燒，溫潤手感",   price: 550, image: svg2, fact: "【小知識】\n帝雉喜歡在雨後起霧的森林中散步，因此有著「迷霧中的王者」之稱。" },
+      { id: 3, name: "綠繡眼 | 木製書籤",   description: "天然櫸木，雷射雕刻",   price: 280, image: svg3, fact: "【小知識】\n眼周有一圈特徵性的白毛，叫聲是清脆悅耳的「啾、啾、啾」，常穿梭於都市行道樹間。" },
+      { id: 4, name: "台灣山雀 | 刺繡胸針", description: "立體刺繡，點綴衣領",   price: 350, image: svg4, fact: "【小知識】\n台灣特有種！頭上頂著帥氣的黑色龐克頭，肚子則是鮮豔的黃色，模樣非常討喜。" }
+    ];
+
+    // ─────────────────────────────────────────────────────
+    //  全域狀態與 DOM 節點
+    // ─────────────────────────────────────────────────────
+    let cart = [];
+
+    const productGrid       = document.getElementById('productGrid');
+    const cartBtn           = document.getElementById('cartBtn');
+    const cartBadge         = document.getElementById('cartBadge');
+    const cartDrawer        = document.getElementById('cartDrawer');
+    const cartOverlay       = document.getElementById('cartOverlay');
+    const drawerBody        = document.getElementById('drawerBody');
+    const closeCartBtn      = document.getElementById('closeCartBtn');
+    const cartItemsContainer= document.getElementById('cartItemsContainer');
+    const cartFooter        = document.getElementById('cartFooter');
+    const cartTotalAmount   = document.getElementById('cartTotalAmount');
+    const drawerCount       = document.getElementById('drawerCount');
+    const toast             = document.getElementById('toast');
+    const toastText         = document.getElementById('toastText');
+    const checkoutBtn       = document.getElementById('checkoutBtn');
+    const customerModal     = document.getElementById('customerModal');
+    const customerModalBody = document.getElementById('customerModalBody');
+    const closeCustomerBtn  = document.getElementById('closeCustomerBtn');
+    const backToCartBtn     = document.getElementById('backToCartBtn');
+    const orderForm         = document.getElementById('orderForm');
+    const submitOrderBtn    = document.getElementById('submitOrderBtn');
+    const submitBtnText     = document.getElementById('submitBtnText');
+    const submitSpinner     = document.getElementById('submitSpinner');
+    const successModal      = document.getElementById('successModal');
+    const modalBody         = document.getElementById('modalBody');
+    const modalCloseBtn     = document.getElementById('modalCloseBtn');
+    const errorModal        = document.getElementById('errorModal');
+    const errorModalBody    = document.getElementById('errorModalBody');
+    const errorMessage      = document.getElementById('errorMessage');
+    const errorCloseBtn     = document.getElementById('errorCloseBtn');
+
+    // ─────────────────────────────────────────────────────
+    //  渲染商品與小知識互動
+    // ─────────────────────────────────────────────────────
+    function renderProducts() {
+      productGrid.innerHTML = PRODUCTS.map(p => `
+        <div class="group flex flex-col h-full">
+          <div class="relative aspect-square mb-4 bg-transparent cursor-pointer flip-card" onmouseenter="trackViewItem(${p.id})">
+            <div class="flip-card-inner shadow-sm group-hover:shadow-lg rounded-2xl">
+              <!-- 正面：商品圖 -->
+              <div class="flip-card-front overflow-hidden bg-white border border-[#E5E4DE]">
+                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover p-2" />
+              </div>
+              <!-- 背面：小知識 -->
+              <div class="flip-card-back">
+                <i data-lucide="info" class="w-6 h-6 text-brand mb-3"></i>
+                <p class="text-[#3C403D] text-sm text-center leading-relaxed tracking-wider whitespace-pre-line">${p.fact}</p>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-2 flex flex-col items-center">
+            <h4 class="text-base font-bold text-[#3C403D] mb-1 tracking-widest serif-font">${p.name}</h4>
+            <p class="text-[#7A7A7A] text-xs mb-2 tracking-widest">${p.description}</p>
+            <p class="text-brand font-medium text-sm mb-4">NT$ ${p.price}</p>
+            <button onclick="handleAddToCart(${p.id})" class="w-full bg-white border border-[#E5E4DE] text-[#3C403D] text-xs font-bold tracking-widest py-2.5 rounded-full hover:bg-brand hover:text-white hover:border-brand transition-all flex justify-center items-center gap-2">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> 加入紙袋
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ─────────────────────────────────────────────────────
+    //  GA4 追蹤輔助函式
+    // ─────────────────────────────────────────────────────
+    let viewedItems = new Set();
+    window.trackViewItem = function(productId) {
+      if(viewedItems.has(productId)) return; // 避免重複發送
+      viewedItems.add(productId);
+      const p = PRODUCTS.find(x => x.id === productId);
+      if(p) {
+        gtag('event', 'view_item', {
+          currency: 'TWD',
+          value: p.price,
+          items: [{ item_id: p.id, item_name: p.name, price: p.price }]
+        });
+      }
+    }
+
+    // ─────────────────────────────────────────────────────
+    //  購物車邏輯
+    // ─────────────────────────────────────────────────────
+    function handleAddToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const existing = cart.find(i => i.id === productId);
+      if (existing) { existing.quantity += 1; } else { cart.push({ ...product, quantity: 1 }); }
+      updateCartUI();
+      showToast(`已將 ${product.name} 收進紙袋`);
+
+      // GA4 事件: add_to_cart
+      gtag('event', 'add_to_cart', {
+        currency: 'TWD',
+        value: product.price,
+        items: [{ item_id: product.id, item_name: product.name, price: product.price, quantity: 1 }]
+      });
+    }
+
+    function updateCartUI() {
+      const totalCount  = cart.reduce((a, i) => a + i.quantity, 0);
+      const totalAmount = cart.reduce((a, i) => a + i.price * i.quantity, 0);
+
+      cartBadge.textContent = totalCount;
+      totalCount > 0 ? cartBadge.classList.remove('hidden') : cartBadge.classList.add('hidden');
+      drawerCount.textContent = totalCount;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="flex flex-col items-center justify-center h-full text-[#9A9A9A] gap-4 mt-12">
+            <i data-lucide="shopping-bag" class="w-12 h-12 opacity-30"></i>
+            <p class="text-sm tracking-widest">紙袋裡還空空的</p>
+            <button onclick="toggleDrawer(false)" class="text-brand text-xs font-bold border border-brand px-5 py-2 rounded-full mt-2 hover:bg-brand hover:text-white transition-colors focus:outline-none">去逛逛</button>
+          </div>`;
+        cartFooter.classList.add('hidden');
+      } else {
+        cartItemsContainer.innerHTML = cart.map(item => `
+          <div class="flex gap-4 items-center bg-white border border-[#E5E4DE] p-3 rounded-xl">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg bg-[#F7F6F2]" />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-sm font-bold text-[#3C403D] truncate mb-1 serif-font tracking-widest">${item.name}</h4>
+              <p class="text-brand font-medium text-xs mb-2">NT$ ${item.price}</p>
+              <div class="flex items-center gap-2 bg-[#F7F6F2] rounded-md w-fit px-1 py-0.5">
+                <button onclick="changeQuantity(${item.id}, -1)" class="w-5 h-5 flex items-center justify-center text-[#7A7A7A] hover:text-[#3C403D] transition-colors"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                <span class="text-xs font-bold w-4 text-center text-[#3C403D]">${item.quantity}</span>
+                <button onclick="changeQuantity(${item.id}, 1)" class="w-5 h-5 flex items-center justify-center text-[#7A7A7A] hover:text-[#3C403D] transition-colors"><i data-lucide="plus" class="w-3 h-3"></i></button>
+              </div>
+            </div>
+            <button onclick="removeItemFromCart(${item.id})" class="p-2 text-[#C4C4C4] hover:text-red-400 transition-colors self-start" title="移除">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>`).join('');
+        cartTotalAmount.textContent = `NT$ ${totalAmount.toLocaleString()}`;
+        cartFooter.classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function changeQuantity(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (item) { const q = item.quantity + delta; if (q > 0) item.quantity = q; }
+      updateCartUI();
+    }
+
+    function removeItemFromCart(id) {
+      const item = cart.find(i => i.id === id);
+      if(item) {
+        // GA4 事件: remove_from_cart
+        gtag('event', 'remove_from_cart', {
+          currency: 'TWD',
+          value: item.price * item.quantity,
+          items: [{ item_id: item.id, item_name: item.name, price: item.price, quantity: item.quantity }]
+        });
+      }
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    // ─────────────────────────────────────────────────────
+    //  UI 顯示切換邏輯
+    // ─────────────────────────────────────────────────────
+    function toggleDrawer(open) {
+      if (open) {
+        // GA4 事件: view_cart
+        gtag('event', 'view_cart', {
+          currency: 'TWD',
+          value: cart.reduce((a, i) => a + i.price * i.quantity, 0),
+          items: cart.map(i => ({ item_id: i.id, item_name: i.name, price: i.price, quantity: i.quantity }))
+        });
+
+        cartDrawer.classList.remove('hidden');
+        setTimeout(() => drawerBody.classList.remove('translate-x-full'), 10);
+      } else {
+        drawerBody.classList.add('translate-x-full');
+        setTimeout(() => cartDrawer.classList.add('hidden'), 300);
+      }
+    }
+
+    function toggleCustomerModal(open) {
+      if (open) {
+        // GA4 事件: begin_checkout
+        gtag('event', 'begin_checkout', {
+          currency: 'TWD',
+          value: cart.reduce((a, i) => a + i.price * i.quantity, 0),
+          items: cart.map(i => ({ item_id: i.id, item_name: i.name, price: i.price, quantity: i.quantity }))
+        });
+
+        customerModal.classList.remove('hidden');
+        setTimeout(() => { customerModalBody.classList.remove('scale-95', 'opacity-0'); customerModalBody.classList.add('scale-100', 'opacity-100'); }, 10);
+      } else {
+        customerModalBody.classList.remove('scale-100', 'opacity-100');
+        customerModalBody.classList.add('scale-95', 'opacity-0');
+        setTimeout(() => customerModal.classList.add('hidden'), 300);
+      }
+    }
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden', 'animate-fade-in-up');
+      void toast.offsetWidth; // trigger reflow
+      toast.classList.add('animate-fade-in-up');
+      setTimeout(() => { toast.classList.add('hidden'); }, 2500);
+    }
+
+    // ─────────────────────────────────────────────────────
+    //  送出訂單 → 寫入 Supabase 與觸發 GA4
+    // ─────────────────────────────────────────────────────
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+
+      const name    = document.getElementById('custName').value.trim();
+      const phone   = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const account = document.getElementById('custAccount').value.trim();
+      const totalAmount = cart.reduce((a, i) => a + i.price * i.quantity, 0);
+
+      if (!name || !phone || !address || !account) return;
+
+      // GA4 事件: add_payment_info (在送出表單前觸發)
+      gtag('event', 'add_payment_info', {
+        currency: 'TWD',
+        value: totalAmount,
+        payment_type: 'Bank Transfer'
+      });
+
+      submitBtnText.classList.add('hidden');
+      submitSpinner.classList.remove('hidden');
+      submitOrderBtn.disabled = true;
+
+      const orderRecord = {
+        customer_name:    name,
+        customer_phone:   phone,
+        customer_address: address,
+        remittance_last5: account,
+        items: cart.map(i => ({
+          product_id: i.id,
+          name:       i.name,
+          price:      i.price,
+          quantity:   i.quantity,
+          subtotal:   i.price * i.quantity
+        })),
+        total_amount: totalAmount,
+        status:       'pending',
+        created_at:   new Date().toISOString()
+      };
+
+      try {
+        const { data, error } = await supabase.from(ORDERS_TABLE).insert([orderRecord]).select();
+        if (error) throw error;
+
+        // GA4 事件: purchase (寫入成功後觸發)
+        const transactionId = (data && data[0] && data[0].id) ? data[0].id : 'T_' + new Date().getTime();
+        gtag('event', 'purchase', {
+          transaction_id: transactionId,
+          currency: 'TWD',
+          value: totalAmount,
+          items: cart.map(i => ({ item_id: i.id, item_name: i.name, price: i.price, quantity: i.quantity }))
+        });
+
+        cart = [];
+        orderForm.reset();
+        updateCartUI();
+        toggleCustomerModal(false);
+        
+        successModal.classList.remove('hidden');
+        setTimeout(() => { modalBody.classList.remove('scale-95', 'opacity-0'); modalBody.classList.add('scale-100', 'opacity-100'); }, 10);
+
+      } catch (err) {
+        errorMessage.textContent = `資料庫錯誤：${err.message}`;
+        errorModal.classList.remove('hidden');
+        setTimeout(() => { errorModalBody.classList.remove('scale-95', 'opacity-0'); errorModalBody.classList.add('scale-100', 'opacity-100'); }, 10);
+      } finally {
+        submitBtnText.classList.remove('hidden');
+        submitSpinner.classList.add('hidden');
+        submitOrderBtn.disabled = false;
+      }
+    }
+
+    // ─────────────────────────────────────────────────────
+    //  事件綁定
+    // ─────────────────────────────────────────────────────
+    cartBtn.addEventListener('click', () => toggleDrawer(true));
+    closeCartBtn.addEventListener('click', () => toggleDrawer(false));
+    cartOverlay.addEventListener('click', () => toggleDrawer(false));
+    checkoutBtn.addEventListener('click', () => { toggleDrawer(false); toggleCustomerModal(true); });
+    closeCustomerBtn.addEventListener('click', () => toggleCustomerModal(false));
+    backToCartBtn.addEventListener('click', () => { toggleCustomerModal(false); toggleDrawer(true); });
+    orderForm.addEventListener('submit', handleOrderSubmit);
+    
+    modalCloseBtn.addEventListener('click', () => {
+      modalBody.classList.remove('scale-100', 'opacity-100');
+      modalBody.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => successModal.classList.add('hidden'), 300);
+    });
+    
+    errorCloseBtn.addEventListener('click', () => {
+      errorModalBody.classList.remove('scale-100', 'opacity-100');
+      errorModalBody.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => errorModal.classList.add('hidden'), 300);
+    });
+
+    window.handleAddToCart = handleAddToCart;
+    window.changeQuantity = changeQuantity;
+    window.removeItemFromCart = removeItemFromCart;
+    window.toggleDrawer = toggleDrawer;
+
+    // 初始渲染
+    window.onload = () => {
+      renderProducts();
+      updateCartUI();
+    };
+
+    // --- PWA: Service Worker Registration ---
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then((reg) => console.log('Service Worker 註冊成功：', reg.scope))
+          .catch((err) => console.warn('Service Worker 註冊失敗：', err));
+      });
+    }
+
+    // --- PWA: Install Prompt ---
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installBtn.classList.remove('hidden');
+      installBtn.classList.add('flex');
+    });
+
+    installBtn.addEventListener('click', () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.finally(() => {
+        deferredInstallPrompt = null;
+        installBtn.classList.add('hidden');
+        installBtn.classList.remove('flex');
+      });
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.classList.add('hidden');
+      installBtn.classList.remove('flex');
+    });
+  </script>
+</body>
+</html>
